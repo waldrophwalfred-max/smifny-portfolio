@@ -1,0 +1,742 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMIFNY | Minecraft Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #08050d;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* FONDO */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #8f2cff55,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            #a64cff22,
+            transparent 30%
+        );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+
+    padding: 18px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(8, 5, 13, 0.9);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid #9b35ff44;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    color: #c77dff;
+
+    text-shadow:
+        0 0 10px #9b35ff,
+        0 0 25px #9b35ff;
+}
+
+nav a {
+    color: #aaa;
+
+    text-decoration: none;
+
+    margin-left: 25px;
+
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #c77dff;
+
+    text-shadow:
+        0 0 10px #9b35ff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 120px 20px 70px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #8f2cff44,
+            transparent 35%
+        );
+}
+
+.badge {
+    display: inline-block;
+
+    padding: 9px 18px;
+
+    border-radius: 999px;
+
+    border: 1px solid #a64cff88;
+
+    color: #d9aaff;
+
+    background: #9b35ff12;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 0 20px #9b35ff22;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 14vw, 155px);
+
+    line-height: 0.9;
+
+    letter-spacing: 10px;
+
+    text-shadow:
+        0 0 10px #9b35ff,
+        0 0 30px #9b35ff,
+        0 0 60px #9b35ff;
+}
+
+.hero p {
+    max-width: 720px;
+
+    margin: 30px auto;
+
+    color: #aaa;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+}
+
+/* BOTÓN */
+
+.btn {
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    border-radius: 10px;
+
+    background: #8f2cff;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 0 25px #8f2cff99;
+
+    transition: 0.25s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 20px #b45cff,
+        0 0 45px #8f2cff;
+}
+
+/* SECCIONES */
+
+section {
+    padding: 100px 7%;
+}
+
+.title {
+    text-align: center;
+
+    font-size: 40px;
+
+    margin-bottom: 50px;
+}
+
+.title span {
+    color: #b45cff;
+
+    text-shadow:
+        0 0 15px #9b35ff;
+}
+
+/* SOBRE MI */
+
+.about {
+    max-width: 900px;
+
+    margin: auto;
+
+    text-align: center;
+
+    color: #aaa;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+.about b {
+    color: #c77dff;
+}
+
+/* TARJETAS */
+
+.grid {
+    max-width: 1050px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+
+    gap: 22px;
+}
+
+.card {
+    background:
+        linear-gradient(
+            145deg,
+            #191020,
+            #0d0912
+        );
+
+    border: 1px solid #9b35ff33;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 10px 35px #0008;
+
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+
+    border-color: #b45cff99;
+
+    box-shadow:
+        0 15px 45px #9b35ff33;
+}
+
+.icon {
+    font-size: 38px;
+
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #d7a7ff;
+
+    font-size: 21px;
+
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #999;
+
+    line-height: 1.6;
+}
+
+/* SERVIDORES */
+
+.server {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.dot {
+    width: 11px;
+
+    height: 11px;
+
+    background: #b45cff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #b45cff,
+        0 0 18px #b45cff;
+}
+
+/* CONTACTO */
+
+.contact {
+    text-align: center;
+}
+
+.discord {
+    margin-top: 25px;
+
+    font-size: 26px;
+
+    font-weight: bold;
+
+    color: #d2a0ff;
+
+    text-shadow:
+        0 0 15px #9b35ff;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+
+    padding: 35px;
+
+    color: #666;
+
+    border-top:
+        1px solid #ffffff10;
+}
+
+/* MÓVIL */
+
+@media (max-width: 700px) {
+
+    nav a {
+        display: none;
+    }
+
+    section {
+        padding: 75px 5%;
+    }
+
+    .hero h1 {
+        letter-spacing: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        SMIFNY
+    </div>
+
+    <div>
+
+        <a href="#sobre">
+            Sobre mí
+        </a>
+
+        <a href="#experiencia">
+            Experiencia
+        </a>
+
+        <a href="#logros">
+            Logros
+        </a>
+
+        <a href="#servers">
+            Servidores
+        </a>
+
+        <a href="#contacto">
+            Contacto
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- INICIO -->
+
+<header class="hero">
+
+    <div>
+
+        <div class="badge">
+            ⚔ MINECRAFT • STAFF • SS
+        </div>
+
+        <h1>
+            SMIFNY
+        </h1>
+
+        <p>
+            Jugador de Minecraft y miembro de comunidades
+            competitivas, con experiencia en SS y una gran
+            pasión por seguir aprendiendo y mejorando.
+        </p>
+
+        <a
+            class="btn"
+            href="#sobre"
+        >
+            Conocer más
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- SOBRE MI -->
+
+<section id="sobre">
+
+    <h2 class="title">
+        Sobre <span>mí</span>
+    </h2>
+
+    <p class="about">
+
+        Mi nombre es <b>SMIFNY</b> y actualmente tengo
+        <b>15 años</b>. Soy un jugador de Minecraft que
+        disfruta especialmente de las comunidades
+        competitivas y del trabajo relacionado con
+        la revisión y seguridad de jugadores.
+
+        <br><br>
+
+        Comencé a interesarme y aprender sobre
+        <b>SS (Screen Share)</b> desde que tenía
+        <b>14 años</b>. Desde entonces he dedicado
+        tiempo a aprender, practicar y mejorar mis
+        conocimientos dentro de este ámbito.
+
+        <br><br>
+
+        Una de las cosas que más valoro es seguir
+        aprendiendo. Me considero una persona
+        <b>activa, responsable y comprometida</b>
+        con las actividades en las que participo.
+
+        <br><br>
+
+        Para mí, formar parte de una comunidad no
+        consiste únicamente en tener un rango o un
+        puesto, sino también en aportar, aprender
+        de otras personas y ayudar a mantener un
+        buen ambiente dentro de ella.
+
+        <br><br>
+
+        La verdad es que <b>disfruto mucho lo que hago</b>.
+        Me gusta dedicar tiempo a mejorar mis
+        conocimientos, aprender nuevas técnicas y
+        seguir adquiriendo experiencia.
+
+    </p>
+
+</section>
+
+
+<!-- EXPERIENCIA -->
+
+<section id="experiencia">
+
+    <h2 class="title">
+        Mi <span>experiencia</span>
+    </h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <div class="icon">
+                🛡️
+            </div>
+
+            <h3>
+                SS Coordinator
+            </h3>
+
+            <p>
+                Experiencia como SS Coordinator
+                en <b>SnowMC.us</b>, participando
+                en la coordinación de actividades
+                relacionadas con SS.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">
+                🔎
+            </div>
+
+            <h3>
+                SS Tester
+            </h3>
+
+            <p>
+                Experiencia como SS Tester
+                en <b>MineSplash.us</b>,
+                continuando mi aprendizaje y
+                desarrollando experiencia dentro
+                del área de SS.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">
+                📚
+            </div>
+
+            <h3>
+                Aprendizaje
+            </h3>
+
+            <p>
+                Llevo aprendiendo sobre SS desde
+                los 14 años y continúo buscando
+                mejorar mis conocimientos y
+                experiencia.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOGROS -->
+
+<section id="logros">
+
+    <h2 class="title">
+        Mis <span>logros</span>
+    </h2>
+
+    <div class="grid">
+
+
+        <div class="card">
+
+            <div class="icon">
+                🛡️
+            </div>
+
+            <h3>
+                SS Coordinator
+            </h3>
+
+            <p>
+                SnowMC.us
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">
+                🔎
+            </div>
+
+            <h3>
+                SS Tester
+            </h3>
+
+            <p>
+                MineSplash.us
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">
+                ⚡
+            </div>
+
+            <h3>
+                Actividad
+            </h3>
+
+            <p>
+                Jugador activo y comprometido
+                con las comunidades en las que
+                participo.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVIDORES -->
+
+<section id="servers">
+
+    <h2 class="title">
+        Servidores donde <span>juego</span>
+    </h2>
+
+    <div class="grid">
+
+
+        <div class="card server">
+
+            <span class="dot"></span>
+
+            <h3>
+                MineSplash
+            </h3>
+
+        </div>
+
+
+        <div class="card server">
+
+            <span class="dot"></span>
+
+            <h3>
+                Prisma
+            </h3>
+
+        </div>
+
+
+        <div class="card server">
+
+            <span class="dot"></span>
+
+            <h3>
+                Snow
+            </h3>
+
+        </div>
+
+
+        <div class="card server">
+
+            <span class="dot"></span>
+
+            <h3>
+                Spook
+            </h3>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- CONTACTO -->
+
+<section
+    id="contacto"
+    class="contact"
+>
+
+    <h2 class="title">
+        ¿Quieres <span>contactarme?</span>
+    </h2>
+
+    <p class="about">
+
+        Si quieres conocerme, jugar o hablar
+        sobre Minecraft y SS, puedes encontrarme
+        en Discord.
+
+    </p>
+
+    <div class="discord">
+        Discord: smifny
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 SMIFNY • Minecraft Portfolio
+
+</footer>
+
+
+</body>
+</html>
+```
+
