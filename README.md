@@ -1,2 +1,2 @@
-# smifny-portfolio
+# index.html
 SMIFNY Minecraft Portfolio
